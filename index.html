@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentin 💘</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: #fdecec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #c0392b;
+      font-size: 30px;
+      margin-bottom: 50px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 14px 34px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #2ecc71;
+      color: white;
+      margin-right: 15px;
+    }
+
+    #no {
+      background: #e74c3c;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Leszel a valentinom? 💕</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="alert('Szeretlek 💖')">Igen</button>
+      <button id="no">Nem</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // PC
+    noBtn.addEventListener("mouseover", moveButton);
+
+    // Mobil
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveButton();
+    });
+
+    // Biztonság kedvéért kattintásra is
+    noBtn.addEventListener("click", moveButton);
+  </script>
+
+</body>
+</html>
